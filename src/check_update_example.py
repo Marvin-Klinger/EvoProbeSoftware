@@ -10,5 +10,6 @@ try:
     if local_version != newest_version:
         print("There is a newer version available!")
         print(f"odl: {local_version} | new: {newest_version}")
-except HTTPError:
+except HTTPError as e:
     print(f"couldn't read version from web")
+    print(e)
