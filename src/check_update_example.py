@@ -5,8 +5,7 @@ from FileHandler import get_version
 
 try:
     page = request.urlopen("https://raw.githubusercontent.com/Marvin-Klinger/EvoProbeSoftware/refs/heads/main/version.txt")
-    newest_version = page.read().decode("UTF-8")
-    print(type(newest_version))
+    newest_version = page.read().decode("UTF-8").strip()
     local_version = get_version()
     if local_version != newest_version:
         print("There is a newer version available!")
