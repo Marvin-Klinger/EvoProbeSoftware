@@ -50,8 +50,8 @@ def client_program():
     message = get_input()
 
     while message != "exit" and message != "":
-        client_socket.sendall(message.encode())  # send message
-        raw = client_socket.recv(1024)  # read up to 1024 bytes; larger messages require multiple recv() calls
+        client_socket.sendall(message.encode())
+        raw = client_socket.recv(1024)
         if not raw:
             break
         try:

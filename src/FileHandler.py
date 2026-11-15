@@ -6,6 +6,7 @@ SETUP_PATH = os.path.abspath(os.path.join(ROOT_PATH, "persistent", "setup.json")
 USER_DATA_PATH = os.path.abspath(os.path.join(ROOT_PATH, "persistent", "user_data.json"))
 PUCK_DIR_PATH = os.path.abspath(os.path.join(ROOT_PATH, "persistent", "pucks"))
 ROD_DIR_PATH = os.path.abspath(os.path.join(ROOT_PATH, "persistent", "rods"))
+VERSION_PATH = os.path.abspath(os.path.join(ROOT_PATH, "version.txt"))
 
 
 def get_json(path):
@@ -66,6 +67,19 @@ def get_rods():
     files = [file for file in os.listdir(ROD_DIR_PATH) if file.endswith(".json")]
     rods = [get_json(os.path.join(ROD_DIR_PATH, file)) for file in files]
     return rods
+
+
+def get_version():
+    path = VERSION_PATH
+    if not os.path.exists(path):
+        return ""
+
+    with open(path, "r") as file:
+        try:
+            s = "".join(file.readlines()).strip()
+            return s
+        except:
+            return ""
 
 
 def setup_folder_structure():
