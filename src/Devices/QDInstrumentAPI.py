@@ -75,7 +75,7 @@ class QDInstrumentAPI:
     # either handle error here and return True|False or raise error if connection fails
     # alternatively expose a connected attribute in class
     def connect(self, *args) -> bool:
-        pass
+        raise NotImplementedError
 
     # if necessary
     def disconnect(self):

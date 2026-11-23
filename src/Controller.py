@@ -9,7 +9,7 @@ from src.ExtraClasses import MeasurementDeviceType as mdType
 from src.Gui.GuiMain import GuiMain
 from src.Devices.LakeshoreChannel import LakeshoreChannel
 from src.Devices.QDInstrumentChannel import QDInstrumentChannel
-from MPVWrapper import MPVWrapper
+# from src.MPVWrapper import MPVWrapper
 
 
 class Controller:
@@ -41,7 +41,7 @@ class Controller:
                 case _:
                     pass
         self.devices = devices
-        self.devices.append(MPVWrapper.get_device())
+        # self.devices.append(MPVWrapper.get_device())
         print("Devices:", self.devices)
 
         for device in self.devices:

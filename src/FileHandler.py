@@ -1,7 +1,10 @@
 import json
 import os
+import sys
 
-ROOT_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT_PATH = os.path.abspath(os.path.join(sys._MEIPASS, "..")) \
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS") \
+    else os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SETUP_PATH = os.path.abspath(os.path.join(ROOT_PATH, "persistent", "setup.json"))
 USER_DATA_PATH = os.path.abspath(os.path.join(ROOT_PATH, "persistent", "user_data.json"))
 PUCK_DIR_PATH = os.path.abspath(os.path.join(ROOT_PATH, "persistent", "pucks"))

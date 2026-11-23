@@ -392,4 +392,7 @@ class QDInstrumentCard(DeviceCard):
         apply_btn.clicked.connect(apply_changes)
 
         dlg.exec()
-        self.reading_timer.stop()
+        try:
+            self.reading_timer.stop()
+        except AttributeError:
+            pass

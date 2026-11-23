@@ -127,10 +127,10 @@ class GuiActive(qtw.QWidget):
         self.tabs.addTab(tab, "Devices")
 
 
-if __name__ == "__main__":
-    app = qtw.QApplication(sys.argv)
-    main_window = qtw.QMainWindow()
-    a = GuiActive(None, None)
-    main_window.setCentralWidget(a)
-    main_window.show()
-    app.exec_()
+# if __name__ == "__main__":
+#     app = qtw.QApplication(sys.argv)
+#     main_window = qtw.QMainWindow()
+#     a = GuiActive(None, None)
+#     main_window.setCentralWidget(a)
+#     main_window.show()
+#     app.exec_()
