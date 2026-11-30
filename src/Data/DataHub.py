@@ -18,6 +18,7 @@ class DataHub:
         self.start_time = None
         self.start_timestamp = None
         self.intervall = 2
+        self.subscribers = []
 
         self.dfs = []
         self.logging_progress = [0] * (len(measurement_devices)+1)
@@ -59,7 +60,6 @@ class DataHub:
 
     # adds new row to df and propagate to other classes (graph)
     def update_df(self, data, logging_id):
-        # self.graph_queue.put([QueueItemType.DATA, data])
         df = self.dfs[logging_id]
         df.loc[len(df)] = data
         with open(os.path.join(self.save_path, self.save_path_extensions[logging_id]), "a") as file:
@@ -94,3 +94,17 @@ class DataHub:
                 print(list(master_df.loc[row]))
 
         self.last_readings[logging_id] = data
+        self.notify_all(logging_id)
+
+    def add_subscriber(self, sub):
+        self.subscribers.append(sub)
+
+    def remove_subscriber(self, sub):
+        try:
+            self.subscribers.remove(sub)
+        except ValueError:
+            pass
+
+    def notify_all(self, logging_id):
+        for sub in self.subscribers:
+            sub.update(logging_id)

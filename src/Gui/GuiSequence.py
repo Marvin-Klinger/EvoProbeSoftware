@@ -91,6 +91,9 @@ class PreviewCard(qtw.QWidget):
         self.device = device
         self.timer = None
 
+        if len(device.keys) == 0 or device.hide_preview:
+            return
+
         device_layout = qtw.QFormLayout()
         self.setLayout(device_layout)
 

@@ -22,6 +22,7 @@ class MeasurementDevice:
         self.calibration_mapping = {}
         self.connected = False
         self.name = data.get("name", "no_name")
+        self.hide_preview = False
 
         self.is_logging = False
         self.interval = 2

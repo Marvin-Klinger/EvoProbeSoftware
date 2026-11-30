@@ -22,7 +22,6 @@ class QDInstrumentChannel(MeasurementDevice):
         self.bridge_channel = BridgeChannel(data["channel"])
         self.qd_instrument = QDInstrumentDevice.get_device()
 
-        self.last_values = {}
         self.info = DeviceInfo(name=f"Bridge {self.bridge_channel}", version=0)
         key_bool_map = [True, True, self.calibration is not None]
         self.keys = [key for key, use in zip(QDInstrumentChannel.KEYS, key_bool_map) if use]

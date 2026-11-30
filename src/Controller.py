@@ -5,11 +5,14 @@ from PyQt5 import QtWidgets as qtw
 
 from src.Data.DataHub import DataHub
 import src.FileHandler as FileHandler
+from src.Data.UnifiedTemperature import UnifiedTemperature
 from src.ExtraClasses import MeasurementDeviceType as mdType
+import src.DefaultSettings as ds
 from src.Gui.GuiMain import GuiMain
 from src.Devices.LakeshoreChannel import LakeshoreChannel
+from src.Devices.QDInstrumentDevice import QDInstrumentDevice
 from src.Devices.QDInstrumentChannel import QDInstrumentChannel
-# from src.MPVWrapper import MPVWrapper
+from src.Devices.RodWrapper import RodWrapper
 
 
 class Controller:
@@ -40,8 +43,25 @@ class Controller:
                     devices.append(QDInstrumentChannel(slot, settings.get(slot["id"], None)))
                 case _:
                     pass
+        priority_list = []
+        for i, d in enumerate(devices):
+            if d.calibration is not None:
+                t_key = list(d.calibration_mapping.values())[0]
+                priority_list.append((i+1, d.logging_keys[d.keys.index(t_key)]))
+        rods = FileHandler.get_rods()
+        rods = [rod for rod in rods if rod.get("id", "") == setup_json.get("rod", None)]
+        rod = rods[0] if len(rods) == 1 else ds.ROD_SETTINGS
+        rod_wrapper = RodWrapper(rod)
+        devices.append(rod_wrapper)
+        if rod_wrapper.calibration is not None:
+            t_key = list(rod_wrapper.calibration_mapping.values())[0]
+            priority_list.append((len(devices), rod_wrapper.logging_keys[rod_wrapper.keys.index(t_key)]))
+        devices.append(QDInstrumentDevice.get_device())
+        priority_list.append((len(devices), "temp"))
+        print(priority_list)
+        devices.append(UnifiedTemperature(priority_list))
+
         self.devices = devices
-        # self.devices.append(MPVWrapper.get_device())
         print("Devices:", self.devices)
 
         for device in self.devices:

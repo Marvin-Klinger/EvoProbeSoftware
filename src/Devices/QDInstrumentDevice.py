@@ -7,7 +7,7 @@ from PyQt5.QtCore import QTimer
 
 import src.DefaultSettings as ds
 from src.Gui.GuiThread import GuiThread
-from src.ExtraClasses import MeasurementDeviceType as mdType
+from src.ExtraClasses import MeasurementDeviceType as mdType, DeviceInfo
 from src.Devices.MeasurementDevice import MeasurementDevice, DeviceCard
 from src.Devices.QDInstrumentAPI import QDInstrumentAPI, BridgeConfig, BridgeChannel, CalibrationMode, DriveMode
 from src.Mocks.QDInstrumentAPIMock import QDInstrumentAPIMock
@@ -27,7 +27,7 @@ class QDInstrumentDevice(MeasurementDevice):
         self.lock = RLock()
         self.type = mdType.NONE
 
-        self.info = None
+        self.info = DeviceInfo(name="Chamber", version=0)
         self.keys = QDInstrumentDevice.KEYS
         self.units = QDInstrumentDevice.UNITS
         self.logging_keys = ["temp", "field"]
