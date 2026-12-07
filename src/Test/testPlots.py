@@ -129,7 +129,7 @@ def progressive(a, b):
     return adjusted
 
 
-def predictive(a, b):
+def predictive(a, b, flattening=0.9):
     adjusted = []
     m1, m2 = False, False
     last_p1, last_p2 = False, False
@@ -138,7 +138,7 @@ def predictive(a, b):
         p1, p2 = a[i], b[i]
         if not np.isnan(p1):
             if m2 is not False:
-                m2 *= 0.9
+                m2 *= flattening
                 current += m2
                 if current > p1:
                     current = p1
@@ -152,7 +152,7 @@ def predictive(a, b):
 
         elif not np.isnan(p2):
             if m1 is not False:
-                m1 *= 0.9
+                m1 *= flattening
                 current += m1
                 if current < p2:
                     current = p2
@@ -229,7 +229,7 @@ plt.subplot(2, 3, 6)
 plt.title("predictive")
 plt.plot(x, y1)
 plt.plot(x, y2)
-plt.plot(x, predictive(y1, y2))
+plt.plot(x, predictive(y1, y2, .95))
 plt.legend(["prio 1", "prio 2", "predictive"])
 
 plt.show()
